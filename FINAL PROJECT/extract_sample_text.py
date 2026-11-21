@@ -64,9 +64,12 @@ print("Comments/posts by sampled authors:", len(text))
 text['n_words'] = text['text'].str.count(r'\S+')
 text['n_hits'] = text['text'].str.count(DEPRESSION_REGEX, flags=re.IGNORECASE)
 text['week'] = (text['created_utc'] - AUG_1_2011) // (7 * 24 * 3600)  # week 4 is only Aug 29-31
+text['day'] = (text['created_utc'] - AUG_1_2011) // (24 * 3600)  
+text['hour'] = (text['created_utc'] - AUG_1_2011) // (3600)  
 
 #--- Per author: get the rate per 1,000 words, then  label the top 5% as depressed
-author_labels = text.groupby('author')[['n_words', 'n_hits']].sum()
+author_labels = text.groupby('author', as_index=False, sort=False)[['n_words', 'n_hits']].sum()
+
 author_labels['rate'] = 1000 * author_labels['n_hits'] / author_labels['n_words'].clip(lower=1)
 enough_text = author_labels['n_words'] >= MIN_WORDS
 threshold = np.percentile(author_labels.loc[enough_text, 'rate'], DEPRESSED_PERCENTILE)
@@ -77,15 +80,21 @@ print(f"Authors with >= {MIN_WORDS} words: {enough_text.sum()} of {G.number_of_n
 print(f"Depressed threshold: {threshold:.2f} depression words per 1,000 words")
 print("Labelled Depressed:", (author_labels['depressed'] == True).sum())
 
-#---Words Depressed vs Non-Depressed, per week
+#---Words Depressed vs Non-Depressed: per week/per day/per hour
 author_weeks = text.groupby(['author', 'week'])[['n_words', 'n_hits']].sum().reset_index()
+author_days  = text.groupby(['author', 'day'])[['n_words', 'n_hits']].sum().reset_index()
+author_hours = text.groupby(['author', 'hour'])[['n_words', 'n_hits']].sum().reset_index()
+
 
 #Save
 author_labels.to_pickle(OUT_DIR + 'author_labels.pkl')
 author_weeks.to_pickle(OUT_DIR + 'author_weeks.pkl')
+author_days.to_pickle(OUT_DIR + 'author_days.pkl')
+author_hours.to_pickle(OUT_DIR + 'author_hours.pkl')
 
 # Dictionaries of {author : value}. (The index of author_labels is the author name, so .to_dict() on a
 # column gives {node : value} dict that nx.set_node_attributes() requires.)
+author_labels = author_labels.set_index('author')
 depressed_dict = author_labels['depressed'].to_dict()
 rate_dict = author_labels['rate'].to_dict()
 

@@ -1,0 +1,1477 @@
+%
+% Do not touch this section unless you're quite familiar with LaTeX
+%
+\documentclass{article}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb,amsfonts, fancyhdr, comment, graphicx, environ, mathtools, bm}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{annotate-equations}
+\usepackage{mdframed}
+\usepackage[shortlabels]{enumitem}
+\usepackage{hyperref}
+\usepackage{tikz} % WE LOVE TIKZ!! <3
+\usepackage{tikz-network}
+\usetikzlibrary{positioning,calc,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.13}
+\usepgfplotslibrary{fillbetween}
+\usepackage{cleveref}
+% Teach cleveref how to talk about listings
+\crefname{lstlisting}{listing}{listings}
+\Crefname{lstlisting}{Listing}{Listings}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+\usepackage{enumitem}
+
+\usepackage{listings}
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+\lstset{ %
+  backgroundcolor=\color{white},   % choose the background color
+  basicstyle=\footnotesize,        % size of fonts used for the code
+  breaklines=true,                 % automatic line breaking only at whitespace
+  captionpos=t,                    % sets the caption-position to bottom
+  commentstyle=\color{mygreen},    % comment style
+  escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
+  keywordstyle=\color{blue},       % keyword style
+  stringstyle=\color{mymauve},     % string literal style
+  showstringspaces=false,          % plz don't put _ in spaces
+  numbers=left,                    % show line numbers
+  tabsize=4,                       % plz not default tabsize 8
+}
+
+\pagestyle{fancy}
+
+
+\newenvironment{problem}[2][Problem]
+    { \begin{mdframed}[backgroundcolor=gray!20] \textbf{#1 #2} \\}
+    {  \end{mdframed}}
+
+% Define solution environment
+\newenvironment{solution}
+    {\noindent \textit{Solution:}\vspace{1em}\\}
+    {\newpage}
+
+\providecommand{\qed}{}
+\renewcommand{\qed}{\quad\qedsymbol}
+\setlength{\headheight}{14pt}
+\newcommand{\red}[1]{\textcolor{red}{\textbf{#1}}}
+
+% prevent line break in inline mode
+\binoppenalty=10000
+\relpenalty=10000
+
+%
+% Okay the main setup is done, you can touch things below this point
+% Adding in Pandoc Autogenerates packages and set-up needed for code conversion
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Keep aspect ratio if custom image width or height is specified
+    \setkeys{Gin}{keepaspectratio}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    %\DeclareCaptionFormat{nocaption}{}
+    %\captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+    \captionsetup{aboveskip=4pt,belowskip=8pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+
+    \usepackage{iftex}
+    \ifPDFTeX
+        \usepackage[T1]{fontenc}
+        \usepackage[utf8]{inputenc}
+    \else
+        \usepackage{fontspec}
+    \fi
+
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage{array}     % table support for pandoc >= 2.11.3
+    \usepackage{calc}      % table minipage width calculation for pandoc >= 2.11.1
+    %\usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{soul}      % strikethrough (\st) support for pandoc >= 3.0.0
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \makeatletter
+    \newsavebox\pandoc@box
+    \newcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      % scaling factors for width and height
+      \Gscale@div\@tempa\textheight{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb\linewidth{\wd\pandoc@box}%
+      % select the smaller of both
+      \ifdim\@tempb\p@<\@tempa\p@
+        \let\@tempa\@tempb
+      \fi
+      % scaling accordingly (\@tempa < 1)
+      \ifdim\@tempa\p@<\p@
+        \scalebox{\@tempa}{\usebox\pandoc@box}%
+      % scaling not needed, use as it is
+      \else
+        \usebox{\pandoc@box}%
+      \fi
+    }
+    \makeatother
+
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{assignment03}
+    
+    
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.61,0.40,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.80,0.25,0.22}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.46,0.46,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.41,0.47,0.13}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.36,0.12}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.52,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.89,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@ges}{\let\PY@bf=\textbf\let\PY@it=\textit}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb.
+    \makeatletter
+        \newbox\Wrappedcontinuationbox
+        \newbox\Wrappedvisiblespacebox
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}}
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}}
+        \newcommand*\Wrappedcontinuationindent {3ex }
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox}
+        % Take advantage of the already applied Pygments mark-up to insert
+        % potential linebreaks for TeX processing.
+        %        {, <, #, %, $, ' and ": go to next line.
+        %        _, }, ^, &, >, - and ~: stay at end of broken line.
+        % Use of \textquotesingle for straight quote.
+        \newcommand*\Wrappedbreaksatspecials {%
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}%
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}%
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}%
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}%
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}%
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}%
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}%
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}%
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}%
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}%
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}%
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}%
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}%
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}%
+        }
+        % Some characters . , ; ? ! / are not pygmentized.
+        % This macro makes them "active" and they will insert potential linebreaks
+        \newcommand*\Wrappedbreaksatpunct {%
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}%
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}%
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}%
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}%
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}%
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}%
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}%
+            \catcode`\.\active
+            \catcode`\,\active
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active
+            \lccode`\~`\~
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Fill in the appropriate information below
+\lhead{Ryan Hughes}
+\rhead{CNET 5051, Fall 2026} 
+\chead{\textbf{Assignment 3}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Document title
+    \title{Assignment 3}
+    \author{by Ryan Hughes\\ Northeastern University\\ Master's in Complex Network Analysis}
+    \date{\today}
+
+\begin{document}
+
+\maketitle
+%\tableofcontents
+%\newpage
+%\listoffigures
+%\newpage
+
+\textbf{Overall Instructions:}
+Due by Friday, Nov.~20th, 11:00pm EST. Please submit a .pdf of your answers via Canvas, including a url to your .ipynb notebook in a public GitHub repository. Use the provided \LaTeX{} template for your submission. Please name your Canvas submission as Lastname.pdf, (\textit{e.g.}~Trujillo.pdf). If you need help with \LaTeX{} or GitHub, please visit during office hours or post questions to the Canvas. Include your code in a (well-documented, commented, clear) \texttt{assignment03.ipynb} file. Scores for the code-based questions below will be based on your written responses \textit{and} code.
+
+\begin{center}
+\section*{Problem 1}
+\end{center}
+\addcontentsline{toc}{section}{Problem 1}
+\begin{problem}{1 (40 points)}
+
+In this question we will work with the Lotka-Volterra \textit{predator-prey} model, which we have discussed some in class. In this model, we represent the populations of a prey species (such as little bunny rabbits) and a predator species (such as foxes) and how they interact with one another. We will begin with a mean-field compartmental model, where we assume that all animals mingle and interact with all others, without considering environmental factors. This simple version of the model can be represented as follows:
+
+\begin{equation*}
+    \eqnmarkbox[NavyBlue]{prey1}{\frac{dx}{dt}} = 
+    \eqnmarkbox[WildStrawberry]{prey_repro}{\alpha} x - 
+    \eqnmarkbox[OliveGreen]{predation}{\beta} xy
+\end{equation*}
+\annotate[yshift=-0em]{below, left}{prey1}{Change in prey population over time}
+\annotate[yshift=0.5em]{above,right}{prey_repro}{Prey reproduction rate}
+\annotate[yshift=-0em]{below, right}{predation}{Predation rate}
+
+\vspace{1em}
+
+\begin{equation*}
+    \eqnmarkbox[Plum]{predator1}{\frac{dy}{dt}} = 
+    \eqnmarkbox[black]{predator_repro}{\delta} xy
+    - \eqnmarkbox[Brown]{predator_death}{\gamma}y
+\end{equation*}
+\annotate[yshift=-0em]{below, left}{predator1}{Change in predator population over time}
+\annotate[yshift=0.5em]{above,right}{predator_death}{Predator death rate}
+\annotate[yshift=-0em]{below, right}{predator_repro}{Predator growth rate given food}
+
+\vspace{1em}
+
+Prey are assumed to have an unlimited food supply (plenty of grass for the bunny rabbits) and only die as a result of predation. Predators are assumed to only feed on prey and have no other factors influencing their reproduction.
+
+\begin{enumerate}[label=(\alph*)]
+
+    \item Closed form (20 points).
+
+    First, implement the Lotka-Volterra model in Python as a continuous deterministic model. Using the parameters $\{\alpha,\beta,\gamma,\delta\} = \{0.1,0.002,0.2,0.0025\}$, plot the populations of both species over time from $t=0$ to $t=100$, as we did in lecture for the SIR model. You may use starting populations of 80 prey and 20 predators.
+
+    \textit{NOTE: You should evaluate at very small increments of $dt$, perhaps $dt=0.0001$, to maintain numeric stability.}
+
+    \item Sensitivity Analysis (10 points).
+
+    Describe the possible stable states of the Lotka-Volterra model. For example, one outcome is ``all the bunnies are eaten and all foxes starve, resulting in x=0, y=0." What are the other possible outcomes? Find parameters that yield each outcome, make an accompanying population plot, and describe the result. 
+
+    \item Discussion (10 points).
+
+    The Lotke-Volterra model as outlined above is very similar to the SIS epidemic model. However, we can observe population \textit{cycles} in the predator prey model, and we cannot in SIS. Why do we observe cycles in one and not the other? Do we see cycles in SIR or SIRS models?
+
+\end{enumerate}
+
+\end{problem}
+
+\begin{center}
+\paragraph{Part A}\label{part-a}
+\end{center}
+\begin{solution}
+        \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{ }{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{}Problem 1 (a)}
+
+\PY{c+c1}{\PYZsh{}Assume mean\PYZhy{}field compartmental model (akin to homogenous mixing)}
+
+\PY{c+c1}{\PYZsh{} dx/dt = alpha*x \PYZhy{} beta*x*y}
+\PY{c+c1}{\PYZsh{} dy/dt = delta*x*y \PYZhy{}gamma*y}
+\PY{c+c1}{\PYZsh{} where alpha = prey reproduction rate}
+\PY{c+c1}{\PYZsh{}       beta  = predation rate}
+\PY{c+c1}{\PYZsh{}       delta = predator growth rate (given prey/food)}
+\PY{c+c1}{\PYZsh{}       gamma = predator death rate}
+\PY{c+c1}{\PYZsh{} AND, prey are assumed to have unlimited food supply }
+\PY{c+c1}{\PYZsh{} (i.e., prey only die to predators)}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{lotke\PYZus{}volterra}\PY{p}{(}\PY{n}{alpha}\PY{p}{,}\PY{n}{beta}\PY{p}{,}\PY{n}{gamma}\PY{p}{,}\PY{n}{delta}\PY{p}{,}\PY{n}{x\PYZus{}o}\PY{p}{,}\PY{n}{y\PYZus{}o}\PY{p}{,}\PY{n}{T}\PY{p}{,}\PY{n}{dt}\PY{p}{)}\PY{p}{:}
+\PY{+w}{    }\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{    Simulates a deterministic predator\PYZhy{}prey model using the }
+\PY{l+s+sd}{    Lotke\PYZhy{}Volterra modeling framework.}
+
+\PY{l+s+sd}{    Parameters:}
+\PY{l+s+sd}{    x\PYZus{}o (int): Initial number of prey at t = 0.}
+\PY{l+s+sd}{    y\PYZus{}o (int): Initial number of predators at t = 0.}
+\PY{l+s+sd}{    alpha (float): Prey reproduction rate.}
+\PY{l+s+sd}{    beta (float): Predation rate.}
+\PY{l+s+sd}{    gamma (float): Predator death rate.}
+\PY{l+s+sd}{    delta (float): Predator growth rate (given prey/food: `x`).}
+\PY{l+s+sd}{    T (int): Total time steps for the simulation.}
+\PY{l+s+sd}{    dt (int): The time\PYZhy{}step to increment by in the simulation.}
+
+\PY{l+s+sd}{    Returns:}
+\PY{l+s+sd}{    pair of lists: Two lists representing the number of Prey (x),}
+\PY{l+s+sd}{                    and Predators (y) at each time step over the}
+\PY{l+s+sd}{                    course of the simulation.}
+
+\PY{l+s+sd}{    The function iteratively updates the x and y compartments at each timestep}
+\PY{l+s+sd}{    using the Lotka\PYZhy{}Volterra model equations:}
+\PY{l+s+sd}{        \PYZhy{} x\PYZus{}dot = alpha*x \PYZhy{} beta*x*y}
+\PY{l+s+sd}{        \PYZhy{} y\PYZus{}dot = delta*x*y \PYZhy{}gamma*y}
+
+\PY{l+s+sd}{    If `alpha`, `beta`, `gamma` or `delta` are not provided as floats, they are converted to floats.}
+
+\PY{l+s+sd}{    Example:}
+\PY{l+s+sd}{        alpha = 0.1}
+\PY{l+s+sd}{        beta = 0.002}
+\PY{l+s+sd}{        gamma = 0.2}
+\PY{l+s+sd}{        delta = 0.0025}
+\PY{l+s+sd}{        x\PYZus{}o = 80}
+\PY{l+s+sd}{        y\PYZus{}o = 20}
+\PY{l+s+sd}{        T = 100}
+\PY{l+s+sd}{        dt = 0.0001}
+\PY{l+s+sd}{        Prey,Predators = lotke\PYZus{}volterra(alpha,beta,gamma,delta,x\PYZus{}o,y\PYZus{}o,T,dt)}
+\PY{l+s+sd}{    \PYZdq{}\PYZdq{}\PYZdq{}}
+
+    \PY{c+c1}{\PYZsh{} Ensure all parameters are floats for consistency in calculations}
+    \PY{k}{if} \PY{n+nb}{type}\PY{p}{(}\PY{n}{alpha}\PY{p}{)} \PY{o}{!=} \PY{n+nb}{float}\PY{p}{:}
+        \PY{n}{alpha} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{alpha}\PY{p}{)}
+    \PY{k}{if} \PY{n+nb}{type}\PY{p}{(}\PY{n}{beta}\PY{p}{)} \PY{o}{!=} \PY{n+nb}{float}\PY{p}{:}
+        \PY{n}{beta} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{beta}\PY{p}{)}
+    \PY{k}{if} \PY{n+nb}{type}\PY{p}{(}\PY{n}{gamma}\PY{p}{)} \PY{o}{!=} \PY{n+nb}{float}\PY{p}{:}
+        \PY{n}{gamma} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{gamma}\PY{p}{)}
+    \PY{k}{if} \PY{n+nb}{type}\PY{p}{(}\PY{n}{delta}\PY{p}{)} \PY{o}{!=} \PY{n+nb}{float}\PY{p}{:}
+        \PY{n}{delta} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{delta}\PY{p}{)}
+
+
+    \PY{c+c1}{\PYZsh{}x\PYZus{}dot = alpha*x \PYZhy{} beta*x*y}
+    \PY{c+c1}{\PYZsh{}y\PYZus{}dot = delta*x*y \PYZhy{}gamma*y}
+    \PY{c+c1}{\PYZsh{} where alpha = prey reproduction rate}
+    \PY{c+c1}{\PYZsh{}       beta  = predation rate}
+    \PY{c+c1}{\PYZsh{}       delta = predator growth rate (given prey/food)}
+    \PY{c+c1}{\PYZsh{}       gamma = predator death rate}
+    \PY{c+c1}{\PYZsh{}       x = Prey Population over time}
+    \PY{c+c1}{\PYZsh{}       y = Predator Population over time}
+    \PY{c+c1}{\PYZsh{} AND, prey are assumed to have unlimited food supply }
+
+    \PY{c+c1}{\PYZsh{} Initialize lists for time, prey and predator states:}
+    \PY{n}{total\PYZus{}steps} \PY{o}{=} \PY{n+nb}{int}\PY{p}{(}\PY{n}{T}\PY{o}{/}\PY{n}{dt}\PY{p}{)} \PY{c+c1}{\PYZsh{} All time\PYZhy{}steps}
+    \PY{n}{x} \PY{o}{=} \PY{p}{[}\PY{n}{x\PYZus{}o}\PY{p}{]}\PY{o}{*}\PY{n}{total\PYZus{}steps}   \PY{c+c1}{\PYZsh{} Prey population over time}
+    \PY{n}{y} \PY{o}{=} \PY{p}{[}\PY{n}{y\PYZus{}o}\PY{p}{]}\PY{o}{*}\PY{n}{total\PYZus{}steps}   \PY{c+c1}{\PYZsh{} Predator population over time}
+    
+    \PY{n}{i}\PY{o}{=}\PY{l+m+mi}{0}\PY{c+c1}{\PYZsh{}Initialize current step}
+    
+    \PY{c+c1}{\PYZsh{} Iterate through each time step}
+    \PY{k}{while} \PY{n}{i}\PY{o}{\PYZlt{}}\PY{n}{total\PYZus{}steps}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{:}
+        \PY{c+c1}{\PYZsh{} Update the Prey population based on the Lotke\PYZhy{}Volterra model}
+        \PY{n}{x}\PY{p}{[}\PY{n}{i}\PY{o}{+}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{=} \PY{n}{x}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{o}{+} \PY{n}{dt}\PY{o}{*}\PY{p}{(}\PY{n}{alpha}\PY{o}{*}\PY{n}{x}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{beta}\PY{o}{*}\PY{n}{x}\PY{p}{[}\PY{n}{i}\PY{p}{]}\PY{o}{*}\PY{n}{y}\PY{p}{[}\PY{n}{i}\PY{p}{]}\PY{p}{)}
+        \PY{c+c1}{\PYZsh{} Update the Predator population based on the Lotke\PYZhy{}Volterra model}
+        \PY{n}{y}\PY{p}{[}\PY{n}{i}\PY{o}{+}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{=} \PY{n}{y}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{o}{+} \PY{n}{dt}\PY{o}{*}\PY{p}{(}\PY{n}{delta}\PY{o}{*}\PY{n}{x}\PY{p}{[}\PY{n}{i}\PY{p}{]}\PY{o}{*}\PY{n}{y}\PY{p}{[}\PY{n}{i}\PY{p}{]} \PY{o}{\PYZhy{}}\PY{n}{gamma}\PY{o}{*}\PY{n}{y}\PY{p}{[}\PY{n}{i}\PY{p}{]}\PY{p}{)}
+        \PY{c+c1}{\PYZsh{} Move to next time\PYZhy{}step}
+        \PY{n}{i}\PY{o}{+}\PY{o}{=}\PY{l+m+mi}{1}
+
+
+    \PY{k}{return} \PY{n}{x}\PY{p}{,} \PY{n}{y}
+
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{plt}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{numpy}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{np}
+\PY{n}{alpha} \PY{o}{=} \PY{l+m+mf}{0.1}
+\PY{n}{beta} \PY{o}{=} \PY{l+m+mf}{0.002}
+\PY{n}{gamma} \PY{o}{=} \PY{l+m+mf}{0.2}
+\PY{n}{delta} \PY{o}{=} \PY{l+m+mf}{0.0025}
+\PY{n}{x\PYZus{}o} \PY{o}{=} \PY{l+m+mi}{80}
+\PY{n}{y\PYZus{}o} \PY{o}{=} \PY{l+m+mi}{20}
+\PY{n}{T} \PY{o}{=} \PY{l+m+mi}{100}
+\PY{n}{dt} \PY{o}{=} \PY{l+m+mf}{0.0001}
+\PY{n}{Prey}\PY{p}{,}\PY{n}{Predators} \PY{o}{=} \PY{n}{lotke\PYZus{}volterra}\PY{p}{(}\PY{n}{alpha}\PY{p}{,}\PY{n}{beta}\PY{p}{,}\PY{n}{gamma}\PY{p}{,}\PY{n}{delta}\PY{p}{,}\PY{n}{x\PYZus{}o}\PY{p}{,}\PY{n}{y\PYZus{}o}\PY{p}{,}\PY{n}{T}\PY{p}{,}\PY{n}{dt}\PY{p}{)}
+   
+\PY{n}{t} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{n+nb}{len}\PY{p}{(}\PY{n}{Prey}\PY{p}{)}\PY{p}{)} \PY{o}{*} \PY{n}{dt}
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{,}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{6}\PY{p}{,}\PY{l+m+mi}{4}\PY{p}{)}\PY{p}{,}\PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{150}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{n}{Prey}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{teal}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Prey}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)} 
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{n}{Predators}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{orange}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Predators}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)} 
+
+\PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Population}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)} 
+\end{Verbatim}
+\end{tcolorbox}
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_0_0.png}
+    \caption{Closed Form Lotke-Volterra Model}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}  
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{29}{\boxspacing}
+
+\begin{center}
+\paragraph{Part B}\label{part-b}
+\end{center}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Problem 1 (b)}
+\PY{c+c1}{\PYZsh{} Sensitivity analysis}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{plt}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{numpy}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{np}
+
+\PY{c+c1}{\PYZsh{} One outcome is the predation rate is far higher than}
+\PY{c+c1}{\PYZsh{} the prey can re\PYZhy{}produce for}
+\PY{n}{alpha} \PY{o}{=} \PY{l+m+mf}{0.1}
+\PY{n}{beta} \PY{o}{=} \PY{l+m+mf}{0.2}\PY{c+c1}{\PYZsh{}Predaion Rate\PYZgt{}Prey Rate}
+\PY{n}{gamma} \PY{o}{=} \PY{l+m+mf}{0.2}
+\PY{n}{delta} \PY{o}{=} \PY{l+m+mf}{0.0025}
+\PY{n}{x\PYZus{}o} \PY{o}{=} \PY{l+m+mi}{80}
+\PY{n}{y\PYZus{}o} \PY{o}{=} \PY{l+m+mi}{20}
+\PY{n}{T} \PY{o}{=} \PY{l+m+mi}{100}
+\PY{n}{dt} \PY{o}{=} \PY{l+m+mf}{0.0001}
+\PY{n}{Prey}\PY{p}{,}\PY{n}{Predators} \PY{o}{=} \PY{n}{lotka\PYZus{}volterra}\PY{p}{(}\PY{n}{alpha}\PY{p}{,}\PY{n}{beta}\PY{p}{,}\PY{n}{gamma}\PY{p}{,}\PY{n}{delta}\PY{p}{,}\PY{n}{x\PYZus{}o}\PY{p}{,}\PY{n}{y\PYZus{}o}\PY{p}{,}\PY{n}{T}\PY{p}{,}\PY{n}{dt}\PY{p}{)}
+   
+\PY{n}{t} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{n+nb}{len}\PY{p}{(}\PY{n}{Prey}\PY{p}{)}\PY{p}{)} \PY{o}{*} \PY{n}{dt}
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{,}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{6}\PY{p}{,}\PY{l+m+mi}{4}\PY{p}{)}\PY{p}{,}\PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{150}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{n}{Prey}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{teal}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Prey}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)} 
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{n}{Predators}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{orange}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Predators}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)} 
+
+\PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Population}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)} 
+
+\PY{c+c1}{\PYZsh{} Another is predators don\PYZsq{}t grow fast enough and die off}
+\PY{n}{alpha} \PY{o}{=} \PY{l+m+mf}{0.2}
+\PY{n}{beta} \PY{o}{=} \PY{l+m+mf}{0.002}
+\PY{n}{gamma} \PY{o}{=} \PY{l+m+mf}{0.9}
+\PY{n}{delta} \PY{o}{=} \PY{l+m+mf}{0.000000000000000001}
+\PY{n}{x\PYZus{}o} \PY{o}{=} \PY{l+m+mi}{80}
+\PY{n}{y\PYZus{}o} \PY{o}{=} \PY{l+m+mi}{20}
+\PY{n}{T} \PY{o}{=} \PY{l+m+mi}{100}
+\PY{n}{dt} \PY{o}{=} \PY{l+m+mf}{0.0001}
+\PY{n}{Prey}\PY{p}{,}\PY{n}{Predators} \PY{o}{=} \PY{n}{lotka\PYZus{}volterra}\PY{p}{(}\PY{n}{alpha}\PY{p}{,}\PY{n}{beta}\PY{p}{,}\PY{n}{gamma}\PY{p}{,}\PY{n}{delta}\PY{p}{,}\PY{n}{x\PYZus{}o}\PY{p}{,}\PY{n}{y\PYZus{}o}\PY{p}{,}\PY{n}{T}\PY{p}{,}\PY{n}{dt}\PY{p}{)}
+   
+\PY{n}{t} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{n+nb}{len}\PY{p}{(}\PY{n}{Prey}\PY{p}{)}\PY{p}{)} \PY{o}{*} \PY{n}{dt}
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{,}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{6}\PY{p}{,}\PY{l+m+mi}{4}\PY{p}{)}\PY{p}{,}\PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{150}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{n}{Prey}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{teal}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Prey}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)} 
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{n}{Predators}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{orange}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Predators}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)} 
+
+\PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Population}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)} 
+\end{Verbatim}
+\end{tcolorbox}
+
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_1_0.png}
+    \caption{Prey and Predators Die-off}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}  
+
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_1_1.png}
+    \caption{Only Predators Die-off}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}  
+    
+    
+    There are 3 states we can have at the end.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Predators and Prey keep each other in check}. This is observed
+  in the very first plot from part (a) (i.e., Figure 1: Closed Form Lotke-Volterra Model) where the two oscillate around a
+  set of values based on rate equation parameters. We can describe this
+  state as: x=`n\_x',y=`n\_y'(i.e., prey are always some population size
+  `n\_x' and predators some population size `n\_y')
+\item
+  \textbf{Prey dies off}. This is reflected in my second plot I made
+  (i.e., my first plot of part (b)).Since the predators are assumed to
+  only feed on prey and have no other factors inflencing their
+  reproduction, the predations also die off in this scenario, leading
+  to: x=0, y=0
+\item
+  \textbf{Predators die off}. This leaves the prey to endlessly
+  reproduce with nothing to curtail their population growth. This is the
+  final plot I produced, as part of my part (b) exploration.
+  x=`n\_x',y=0
+\end{enumerate}
+
+In theory there could be a scenario where the Prey dies off and the
+predators flourish due to finding another food source: x=0,y=`ny',
+however since we are assuming the predators can only feed on the prey
+\emph{with no other factors to inflence their repoduction}, this
+scenario will never play out under the Lotke-Volterra model.
+
+\begin{center}
+\paragraph{Part C}\label{part-c}
+\end{center}
+
+We observe cycles in the Lotke-Volterra for 2 reasons. 1. Because the
+initial prey population can grow while in the SIS model the initial
+`Susceptible' population is set as a constant. We can see some of this
+in Lotke-Volterra by setting alpha equal to 0. 2. Because even if the
+Susceptibles become entirely infected, they will still recover in SIS.
+In Lotke-Volterra we model Predators and Prey as two separate
+populations. Should there be no Predators, the Prey would grow
+infinitely in the model. Should there be no Prey, the Predators would
+die off from lack of food. In SIS however, should the infected
+population be 0, the susceptible population would neither grow nor
+decrease. Further, should a Prey become eaten, that's it, it can't
+become ``prey again'' like how a infected Susceptible can recover and
+thereby re-enter the Susceptible population. Even if the Susceptibles
+become entirely infected, they will still recover back regardless of if
+they have ``died out'' so to speak, as we do not model death in the SIS
+model.
+
+In SIR we don't see cycles for a similar reason. When individuals reach
+the `Recovered' state in SIR they can no longer become `Susceptible' or
+`Infected'. This means the population the infection can draw from
+(\emph{i.e., the Susceptible population}) only gets smaller with time:
+leading to no cycles, since the susceptible population does not grow,
+and the infected can not grow-back once it reaches its relative maximum.
+
+In SIRS however, we could see cycles if the `Recovered' population can
+re-enter the `Suceptible' population back again, as this would lead to a
+waxing and waning of the available amount of individuals who can become
+infected, similar to the waxing and waning of the prey vs.~predators
+dynamic. It will depend on the exact rates these exchanges occur under
+however. For instance, should people enter `Recovered' too quickly its
+possible the infection dies off before anyone re-enters the
+`Susceptible' state again.
+
+        \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{31}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Setting alpha = 0 Example}
+\PY{n}{alpha} \PY{o}{=} \PY{l+m+mi}{0}
+\PY{n}{beta} \PY{o}{=} \PY{l+m+mf}{0.002}
+\PY{n}{gamma} \PY{o}{=} \PY{l+m+mf}{0.2}
+\PY{n}{delta} \PY{o}{=} \PY{l+m+mf}{0.025}
+\PY{n}{x\PYZus{}o} \PY{o}{=} \PY{l+m+mi}{80}
+\PY{n}{y\PYZus{}o} \PY{o}{=} \PY{l+m+mi}{20}
+\PY{n}{T} \PY{o}{=} \PY{l+m+mi}{100}
+\PY{n}{dt} \PY{o}{=} \PY{l+m+mf}{0.0001}
+\PY{n}{Prey}\PY{p}{,}\PY{n}{Predators} \PY{o}{=} \PY{n}{lotka\PYZus{}volterra}\PY{p}{(}\PY{n}{alpha}\PY{p}{,}\PY{n}{beta}\PY{p}{,}\PY{n}{gamma}\PY{p}{,}\PY{n}{delta}\PY{p}{,}\PY{n}{x\PYZus{}o}\PY{p}{,}\PY{n}{y\PYZus{}o}\PY{p}{,}\PY{n}{T}\PY{p}{,}\PY{n}{dt}\PY{p}{)}
+   
+\PY{n}{t} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{n+nb}{len}\PY{p}{(}\PY{n}{Prey}\PY{p}{)}\PY{p}{)} \PY{o}{*} \PY{n}{dt}
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{,}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{6}\PY{p}{,}\PY{l+m+mi}{4}\PY{p}{)}\PY{p}{,}\PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{150}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{n}{Prey}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{teal}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Prey}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)} 
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{n}{Predators}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{orange}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Predators}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)} 
+
+\PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Population}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)} 
+\end{Verbatim}
+\end{tcolorbox}
+
+\prompt{In}{incolor}{ }{\boxspacing}
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_4_0.png}
+    \caption{Comparative Example: Alpha=0}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}  
+    
+
+    
+    In the above figure we can see how when we set alpha to 0, there are no
+longer cycles. Both prey and predator populations stabilize at some
+number: \emph{in this case 0 since predators rely upon prey as their
+food.}
+
+\end{solution}
+
+\begin{center}
+\section*{Problem 2}
+\end{center}
+\addcontentsline{toc}{section}{Problem 2}
+\begin{problem}{2 (40 points)}
+
+    We will now adapt Lotke-Volterra to a network setting. We will take a graph $G$ as an argument, and assign ratio $x$ nodes to start as prey, ratio $y$ nodes to start as predators, and all other nodes to begin as ``empty." For example, here is our favorite Karate Club graph with blue prey (0.4), red predators (0.1), and gray empty vertices:
+
+    \begin{center}
+    \begin{tikzpicture}
+        \SetDistanceScale{2.5}
+        \SetVertexStyle{LineOpacity=0}
+        \Vertices[shape=circle,NoLabel=True,size=0.25]{kc_vert.csv}
+        \Edges[]{kc_edges.csv}
+    \end{tikzpicture}
+    \end{center}
+
+    At each timestep, each prey animal may, with probability $\alpha$, ``reproduce'' by turning a randomly-chosen empty neighboring vertex into a prey vertex. Each prey animal may be eaten by each neighboring predator (and replaced with an empty vertex) with probability $\beta$. If the predator eats a prey animal there is a $\delta$ chance of that vertex becoming another predator vertex instead of empty. Finally, each predator may die and become an empty cell with probability $\gamma$.
+    
+    \begin{enumerate}[label=(\alph*)]
+        \item Implement the simulation (20 points).
+        
+        Implement the above simulation in Python, creating a function with the signature:
+
+        \begin{lstlisting}[language=Python,numbers=none]
+def graphLotkeVolterra(G, x, y, alpha, beta, gamma, delta, T)
+        \end{lstlisting}
+
+        This simulation runs for T time steps, and returns a list of the simulation state at each time step. You may return a list of networkx graphs, or a list of tuples representing predator and prey populations. Here is one example of species progression over time in the Karate club graph:
+
+        \begin{center}
+            \includegraphics[width=0.9\linewidth]{kc_progression.pdf}
+        \end{center}
+
+        If you need to adjust starting populations or your $\alpha, \beta, \gamma, \delta$ parameters to produce interesting results, do so. For example, if you find that all the predators quickly die without reproducing, you may need to increase $\beta$ or $\gamma$ or decrease $\delta$ a little.
+        
+        You do not need to produce a plot like the one above, but it may help your debugging.
+
+        \item Influence of Network Structure on Population (10 points).
+
+        Create the following graphs: 2d-grid, Erd\"{o}s-R\'{e}nyi, Barabasi, and Watts-Strogatz small-world using the following parameters:
+
+        \begin{lstlisting}[language=python,numbers=none]
+G1 = nx.grid_2d_graph(100, 100)
+G2 = nx.gnp_random_graph(1000, 0.05)
+G3 = nx.barabasi_albert_graph(1000, 2)
+G4 = nx.watts_strogatz_graph(1000, 2, 0.05)
+        \end{lstlisting}
+        
+        Run your simulation on each for at least 100 time steps. For each simulation, produce a plot of predator and prey populations over time.
+
+        \item Discussion (10 points).
+
+        What effect does network topology have on predator-prey dynamics? Are some topologies more advantageous for one species or the other, are some more favorable to stable equilibrium? Why?
+
+        
+    \end{enumerate}
+\end{problem}
+
+\begin{solution}
+
+\begin{center}
+\paragraph{Part A}\label{part-a}
+\end{center}
+\begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{36}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{}Problem 2}
+
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{graphLotkeVolterra} \PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{n}{x\PYZus{}o}\PY{p}{,} \PY{n}{y\PYZus{}o}\PY{p}{,} \PY{n}{alpha} \PY{p}{,} \PY{n}{beta} \PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta} \PY{p}{,} \PY{n}{T}\PY{p}{)}\PY{p}{:}
+\PY{+w}{    }\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{    Simulates a graph based predator\PYZhy{}prey model using the }
+\PY{l+s+sd}{    Lotke\PYZhy{}Volterra modeling framework.}
+
+\PY{l+s+sd}{    Parameters:}
+\PY{l+s+sd}{    G (networkx Graph): The graph representation of the predator\PYZhy{}prey environment}
+\PY{l+s+sd}{    x (int): Initial number of prey at t = 0.}
+\PY{l+s+sd}{    y (int): Initial number of predators at t = 0.}
+\PY{l+s+sd}{    alpha (float): Prey reproduction rate.}
+\PY{l+s+sd}{    beta (float): Predation rate.}
+\PY{l+s+sd}{    gamma (float): Predator death rate.}
+\PY{l+s+sd}{    delta (float): Predator growth rate (given prey/food: `x`).}
+\PY{l+s+sd}{    T (int): Total time steps for the simulation.}
+
+\PY{l+s+sd}{    Returns:}
+\PY{l+s+sd}{    list of graphs: List of networkx graphs depicting the states}
+\PY{l+s+sd}{                    of the nodes as predator or prey.}
+
+\PY{l+s+sd}{    The function iteratively updates the x and y compartments at each timestep}
+\PY{l+s+sd}{    using the Lotka\PYZhy{}Volterra model equations:}
+\PY{l+s+sd}{        \PYZhy{} x\PYZus{}dot = alpha*x \PYZhy{} beta*x*y}
+\PY{l+s+sd}{        \PYZhy{} y\PYZus{}dot = delta*x*y \PYZhy{}gamma*y}
+
+\PY{l+s+sd}{    If `alpha`, `beta`, `gamma` or `delta` are not provided as floats, they are converted to floats.}
+
+\PY{l+s+sd}{    Example:}
+\PY{l+s+sd}{        alpha = 0.1}
+\PY{l+s+sd}{        beta = 0.002}
+\PY{l+s+sd}{        gamma = 0.2}
+\PY{l+s+sd}{        delta = 0.0025}
+\PY{l+s+sd}{        x\PYZus{}o = 80}
+\PY{l+s+sd}{        y\PYZus{}o = 20}
+\PY{l+s+sd}{        T = 100}
+\PY{l+s+sd}{        dt = 0.0001}
+\PY{l+s+sd}{        Prey,Predators = lotke\PYZus{}volterra(alpha,beta,gamma,delta,x\PYZus{}o,y\PYZus{}o,T,dt)}
+\PY{l+s+sd}{    \PYZdq{}\PYZdq{}\PYZdq{}}
+
+    \PY{c+c1}{\PYZsh{} Ensuring all parameters are floats for consistency in calculations}
+    \PY{k}{if} \PY{n+nb}{type}\PY{p}{(}\PY{n}{alpha}\PY{p}{)} \PY{o}{!=} \PY{n+nb}{float}\PY{p}{:}
+        \PY{n}{alpha} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{alpha}\PY{p}{)}
+    \PY{k}{if} \PY{n+nb}{type}\PY{p}{(}\PY{n}{beta}\PY{p}{)} \PY{o}{!=} \PY{n+nb}{float}\PY{p}{:}
+        \PY{n}{beta} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{beta}\PY{p}{)}
+    \PY{k}{if} \PY{n+nb}{type}\PY{p}{(}\PY{n}{gamma}\PY{p}{)} \PY{o}{!=} \PY{n+nb}{float}\PY{p}{:}
+        \PY{n}{gamma} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{gamma}\PY{p}{)}
+    \PY{k}{if} \PY{n+nb}{type}\PY{p}{(}\PY{n}{delta}\PY{p}{)} \PY{o}{!=} \PY{n+nb}{float}\PY{p}{:}
+        \PY{n}{delta} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{delta}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{}NOTE: (x + y) == len(G.nodes()) is a MUST!}
+        
+    \PY{c+c1}{\PYZsh{}x\PYZus{}dot = alpha*x \PYZhy{} beta*x*y}
+    \PY{c+c1}{\PYZsh{}y\PYZus{}dot = delta*x*y \PYZhy{}gamma*y}
+    \PY{c+c1}{\PYZsh{} where alpha = prey reproduction rate}
+    \PY{c+c1}{\PYZsh{}       beta  = predation rate}
+    \PY{c+c1}{\PYZsh{}       delta = predator growth rate (given prey/food)}
+    \PY{c+c1}{\PYZsh{}       gamma = predator death rate}
+    \PY{c+c1}{\PYZsh{}       x = Prey Population over time}
+    \PY{c+c1}{\PYZsh{}       y = Predator Population over time}
+    \PY{c+c1}{\PYZsh{} AND, prey are assumed to have unlimited food supply }
+    \PY{n}{G} \PY{o}{=} \PY{n}{G}\PY{o}{.}\PY{n}{copy}\PY{p}{(}\PY{p}{)}
+    \PY{c+c1}{\PYZsh{} Initialize lists for time, prey and predator states:}
+    \PY{n}{total\PYZus{}steps} \PY{o}{=} \PY{n+nb}{int}\PY{p}{(}\PY{n}{T}\PY{o}{/}\PY{l+m+mi}{1}\PY{p}{)} \PY{c+c1}{\PYZsh{} All time\PYZhy{}steps}
+    
+    \PY{n}{states}\PY{o}{=}\PY{p}{[}\PY{p}{]}
+    \PY{n}{i}\PY{o}{=}\PY{l+m+mi}{0}\PY{c+c1}{\PYZsh{}Initialize current step}
+
+    \PY{c+c1}{\PYZsh{}Initialize all node states:}
+    \PY{n}{nx}\PY{o}{.}\PY{n}{set\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Empty}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{n}{chosen} \PY{o}{=} \PY{n}{random}\PY{o}{.}\PY{n}{sample}\PY{p}{(}\PY{n+nb}{list}\PY{p}{(}\PY{n}{G}\PY{o}{.}\PY{n}{nodes}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{n}{x\PYZus{}o} \PY{o}{+} \PY{n}{y\PYZus{}o}\PY{p}{)}
+    \PY{n}{Prey}\PY{p}{,} \PY{n}{Pred} \PY{o}{=} \PY{n}{chosen}\PY{p}{[}\PY{p}{:}\PY{n}{x\PYZus{}o}\PY{p}{]}\PY{p}{,} \PY{n}{chosen}\PY{p}{[}\PY{n}{x\PYZus{}o}\PY{p}{:}\PY{p}{]}
+    \PY{c+c1}{\PYZsh{}Nodes to be set as Prey}
+    \PY{k}{for} \PY{n}{p} \PY{o+ow}{in} \PY{n}{Prey}\PY{p}{:}
+        \PY{n}{nx}\PY{o}{.}\PY{n}{set\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{p}{\PYZob{}}\PY{n}{p}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{,} \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{}Nodes to be set as Predator}
+    \PY{k}{for} \PY{n}{P} \PY{o+ow}{in} \PY{n}{Pred}\PY{p}{:}
+        \PY{n}{nx}\PY{o}{.}\PY{n}{set\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{p}{\PYZob{}}\PY{n}{P}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predator}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{,} \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{n}{states}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{G}\PY{o}{.}\PY{n}{copy}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+    
+    \PY{c+c1}{\PYZsh{} Iterate through each time step}
+    \PY{k}{while} \PY{n}{i}\PY{o}{\PYZlt{}}\PY{n}{total\PYZus{}steps}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{:}
+        \PY{n}{G\PYZus{}next} \PY{o}{=} \PY{n}{G}\PY{o}{.}\PY{n}{copy}\PY{p}{(}\PY{p}{)}
+        \PY{n}{Prey} \PY{o}{=} \PY{p}{[}\PY{n}{n} \PY{k}{for} \PY{n}{n} \PY{o+ow}{in} \PY{n}{G} \PY{k}{if} \PY{n}{G}\PY{o}{.}\PY{n}{nodes}\PY{p}{[}\PY{n}{n}\PY{p}{]}\PY{o}{.}\PY{n}{get}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+        \PY{n}{Pred} \PY{o}{=} \PY{p}{[}\PY{n}{n} \PY{k}{for} \PY{n}{n} \PY{o+ow}{in} \PY{n}{G} \PY{k}{if} \PY{n}{G}\PY{o}{.}\PY{n}{nodes}\PY{p}{[}\PY{n}{n}\PY{p}{]}\PY{o}{.}\PY{n}{get}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predator}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+        \PY{c+c1}{\PYZsh{}For each prey node}
+        \PY{k}{for} \PY{n}{p} \PY{o+ow}{in} \PY{n}{Prey}\PY{p}{:}
+            \PY{n}{PreyNeigh} \PY{o}{=} \PY{n+nb}{list}\PY{p}{(}\PY{n}{nx}\PY{o}{.}\PY{n}{neighbors}\PY{p}{(}\PY{n}{G}\PY{p}{,}\PY{n}{p}\PY{p}{)}\PY{p}{)}\PY{c+c1}{\PYZsh{}Get their neighbors}
+            \PY{c+c1}{\PYZsh{}Then at probability alpha, assign a neighbor as Prey}
+            \PY{k}{if} \PY{n}{np}\PY{o}{.}\PY{n}{random}\PY{o}{.}\PY{n}{random}\PY{p}{(}\PY{p}{)}\PY{o}{\PYZlt{}}\PY{n}{alpha}\PY{p}{:}
+                \PY{n}{empty\PYZus{}nbrs} \PY{o}{=} \PY{p}{[}\PY{n}{m} \PY{k}{for} \PY{n}{m} \PY{o+ow}{in} \PY{n}{PreyNeigh} \PY{k}{if} \PY{n}{G\PYZus{}next}\PY{o}{.}\PY{n}{nodes}\PY{p}{[}\PY{n}{m}\PY{p}{]}\PY{o}{.}\PY{n}{get}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Empty}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+                \PY{k}{if} \PY{n}{empty\PYZus{}nbrs}\PY{p}{:}
+                    \PY{n}{to\PYZus{}convert} \PY{o}{=} \PY{n}{random}\PY{o}{.}\PY{n}{choice}\PY{p}{(}\PY{n}{empty\PYZus{}nbrs}\PY{p}{)}
+                    \PY{n}{nx}\PY{o}{.}\PY{n}{set\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{G\PYZus{}next}\PY{p}{,} \PY{p}{\PYZob{}}\PY{n}{to\PYZus{}convert}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{,} \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{c+c1}{\PYZsh{}For each predator node}
+        \PY{k}{for} \PY{n}{prd} \PY{o+ow}{in} \PY{n}{Pred}\PY{p}{:}
+            \PY{n}{PredNeigh} \PY{o}{=} \PY{n+nb}{list}\PY{p}{(}\PY{n}{nx}\PY{o}{.}\PY{n}{neighbors}\PY{p}{(}\PY{n}{G}\PY{p}{,}\PY{n}{prd}\PY{p}{)}\PY{p}{)}\PY{c+c1}{\PYZsh{}Get their neighbors}
+            \PY{k}{for} \PY{n}{neighbor} \PY{o+ow}{in} \PY{n}{PredNeigh}\PY{p}{:}
+                \PY{c+c1}{\PYZsh{}Then at probability beta, assign a prey as eaten}
+                \PY{k}{if} \PY{n}{G\PYZus{}next}\PY{o}{.}\PY{n}{nodes}\PY{p}{[}\PY{n}{neighbor}\PY{p}{]}\PY{o}{.}\PY{n}{get}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{o}{==}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:}
+                    \PY{k}{if} \PY{n}{np}\PY{o}{.}\PY{n}{random}\PY{o}{.}\PY{n}{random}\PY{p}{(}\PY{p}{)}\PY{o}{\PYZlt{}}\PY{n}{beta}\PY{p}{:}
+                        \PY{n}{nx}\PY{o}{.}\PY{n}{set\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{G\PYZus{}next}\PY{p}{,} \PY{p}{\PYZob{}}\PY{n}{neighbor}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Empty}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{,} \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+                        \PY{c+c1}{\PYZsh{}after success, at probability delta, add a new predator}
+                        \PY{k}{if} \PY{n}{np}\PY{o}{.}\PY{n}{random}\PY{o}{.}\PY{n}{random}\PY{p}{(}\PY{p}{)}\PY{o}{\PYZlt{}}\PY{n}{delta}\PY{p}{:}
+                            \PY{n}{nx}\PY{o}{.}\PY{n}{set\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{G\PYZus{}next}\PY{p}{,} \PY{p}{\PYZob{}}\PY{n}{neighbor}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predator}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{,} \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            \PY{c+c1}{\PYZsh{}At probability gamma, a predator dies off}
+            \PY{k}{if} \PY{n}{np}\PY{o}{.}\PY{n}{random}\PY{o}{.}\PY{n}{random}\PY{p}{(}\PY{p}{)}\PY{o}{\PYZlt{}}\PY{n}{gamma}\PY{p}{:}
+                \PY{n}{nx}\PY{o}{.}\PY{n}{set\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{G\PYZus{}next}\PY{p}{,} \PY{p}{\PYZob{}}\PY{n}{prd}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Empty}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{,} \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+        \PY{c+c1}{\PYZsh{} Move to next time\PYZhy{}step}
+        \PY{n}{states}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n}{G\PYZus{}next}\PY{p}{)}
+        \PY{n}{G} \PY{o}{=} \PY{n}{G\PYZus{}next}
+        \PY{n}{i}\PY{o}{+}\PY{o}{=}\PY{l+m+mi}{1}
+        
+
+
+    \PY{k}{return} \PY{n}{states}
+
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{networkx}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{nx}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{plt}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{numpy}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{np}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{random}
+
+\PY{n}{alpha} \PY{o}{=} \PY{l+m+mf}{0.3}
+\PY{n}{beta} \PY{o}{=} \PY{l+m+mf}{0.02}
+\PY{n}{gamma} \PY{o}{=} \PY{l+m+mf}{0.02}
+\PY{n}{delta} \PY{o}{=} \PY{l+m+mf}{0.8}
+\PY{n}{T} \PY{o}{=} \PY{l+m+mi}{80}
+\PY{n}{G} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{karate\PYZus{}club\PYZus{}graph}\PY{p}{(}\PY{p}{)}
+\PY{n}{n}\PY{o}{=}\PY{n+nb}{len}\PY{p}{(}\PY{n}{G}\PY{o}{.}\PY{n}{nodes}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+\PY{n}{x}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mf}{0.3}\PY{o}{*}\PY{n}{n}\PY{p}{)}
+\PY{n}{y}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mf}{0.2}\PY{o}{*}\PY{n}{n}\PY{p}{)}
+
+
+\PY{n}{all\PYZus{}states} \PY{o}{=} \PY{n}{graphLotkeVolterra} \PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{n}{x} \PY{p}{,} \PY{n}{y} \PY{p}{,} \PY{n}{alpha} \PY{p}{,} \PY{n}{beta} \PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta} \PY{p}{,} \PY{n}{T}\PY{p}{)}
+\PY{p}{[} \PY{n+nb}{print}\PY{p}{(}\PY{n}{nx}\PY{o}{.}\PY{n}{get\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{state}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)} \PY{k}{for} \PY{n}{state} \PY{o+ow}{in} \PY{n}{all\PYZus{}states}\PY{p}{]}
+
+
+\PY{n}{prey\PYZus{}counts} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{n}{pred\PYZus{}counts} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+
+\PY{k}{for} \PY{n}{state} \PY{o+ow}{in} \PY{n}{all\PYZus{}states}\PY{p}{:}
+    \PY{n}{states} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{get\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{state}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{o}{.}\PY{n}{values}\PY{p}{(}\PY{p}{)}
+    \PY{n}{prey\PYZus{}counts}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n+nb}{sum}\PY{p}{(}\PY{l+m+mi}{1} \PY{k}{for} \PY{n}{s} \PY{o+ow}{in} \PY{n}{states} \PY{k}{if} \PY{n}{s} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+    \PY{n}{pred\PYZus{}counts}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n+nb}{sum}\PY{p}{(}\PY{l+m+mi}{1} \PY{k}{for} \PY{n}{s} \PY{o+ow}{in} \PY{n}{states} \PY{k}{if} \PY{n}{s} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predator}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{prey\PYZus{}counts}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{b}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{pred\PYZus{}counts}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predators}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{r}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{xlabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Time step}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{ylabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Population}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+\{0: 'Empty', 1: 'Empty', 2: 'Empty', 3: 'Predator', 4: 'Empty', 5: 'Prey', 6:
+'Empty', 7: 'Empty', 8: 'Empty', 9: 'Prey', 10: 'Predator', 11: 'Prey', 12:
+'Empty', 13: 'Empty', 14: 'Empty', 15: 'Prey', 16: 'Prey', 17: 'Empty', 18:
+'Empty', 19: 'Prey', 20: 'Empty', 21: 'Prey', 22: 'Prey', 23: 'Predator', 24:
+'Predator', 25: 'Empty', 26: 'Predator', 27: 'Empty', 28: 'Empty', 29: 'Empty',
+30: 'Predator', 31: 'Prey', 32: 'Prey', 33: 'Empty'\}
+\end{Verbatim}
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_6_1.png}
+    \caption{Populations over Time of a Karate Club Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}  
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{ }{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Drawing the Graph}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{networkx}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{nx}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{plt}
+
+\PY{n}{color\PYZus{}map} \PY{o}{=} \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{blue}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predator}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{red}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Empty}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gray}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{draw\PYZus{}state}\PY{p}{(}\PY{n}{g}\PY{p}{,} \PY{n}{pos}\PY{p}{,} \PY{n}{ax}\PY{o}{=}\PY{k+kc}{None}\PY{p}{,} \PY{n}{title}\PY{o}{=}\PY{k+kc}{None}\PY{p}{)}\PY{p}{:}
+    \PY{n}{colors} \PY{o}{=} \PY{p}{[}\PY{n}{color\PYZus{}map}\PY{p}{[}\PY{n}{g}\PY{o}{.}\PY{n}{nodes}\PY{p}{[}\PY{n}{n}\PY{p}{]}\PY{o}{.}\PY{n}{get}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{]} \PY{k}{for} \PY{n}{n} \PY{o+ow}{in} \PY{n}{g}\PY{o}{.}\PY{n}{nodes}\PY{p}{(}\PY{p}{)}\PY{p}{]}
+    \PY{n}{nx}\PY{o}{.}\PY{n}{draw}\PY{p}{(}\PY{n}{g}\PY{p}{,} \PY{n}{pos}\PY{p}{,} \PY{n}{ax}\PY{o}{=}\PY{n}{ax}\PY{p}{,} \PY{n}{node\PYZus{}color}\PY{o}{=}\PY{n}{colors}\PY{p}{,} \PY{n}{node\PYZus{}size}\PY{o}{=}\PY{l+m+mi}{30}\PY{p}{,}
+            \PY{n}{edge\PYZus{}color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{darkgray}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{width}\PY{o}{=}\PY{l+m+mf}{0.5}\PY{p}{)}
+    \PY{k}{if} \PY{n}{title}\PY{p}{:}
+        \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{n}{title}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{8}\PY{p}{)}
+
+\PY{n}{history} \PY{o}{=} \PY{n}{graphLotkeVolterra}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{n}{x}\PY{p}{,} \PY{n}{y}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{beta}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta}\PY{p}{,} \PY{n}{T}\PY{p}{)}
+
+\PY{n}{pos} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{spring\PYZus{}layout}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{n}{seed}\PY{o}{=}\PY{l+m+mi}{42}\PY{p}{)}   
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{)}\PY{p}{)}
+\PY{n}{draw\PYZus{}state}\PY{p}{(}\PY{n}{history}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{n}{pos}\PY{p}{,} \PY{n}{ax}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Time 0}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{steps} \PY{o}{=} \PY{n+nb}{range}\PY{p}{(}\PY{l+m+mi}{20}\PY{p}{)}          
+\PY{n}{fig}\PY{p}{,} \PY{n}{axes} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{2}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{,} \PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{15}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{)}\PY{p}{)}
+
+\PY{k}{for} \PY{n}{ax}\PY{p}{,} \PY{n}{t} \PY{o+ow}{in} \PY{n+nb}{zip}\PY{p}{(}\PY{n}{axes}\PY{o}{.}\PY{n}{flat}\PY{p}{,} \PY{n}{steps}\PY{p}{)}\PY{p}{:}
+    \PY{n}{draw\PYZus{}state}\PY{p}{(}\PY{n}{history}\PY{p}{[}\PY{n}{t}\PY{p}{]}\PY{p}{,} \PY{n}{pos}\PY{p}{,} \PY{n}{ax}\PY{p}{,} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Time }\PY{l+s+si}{\PYZob{}}\PY{n}{t}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{tight\PYZus{}layout}\PY{p}{(}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_7_0.png}
+    \end{center}
+    
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_7_1.png}
+    \end{center}
+    
+
+\begin{center}
+\paragraph{Part B}\label{part-b}
+\end{center}
+
+\begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{36}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Problem 2 (b)}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{draw\PYZus{}plot}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{n}{ax}\PY{o}{=}\PY{k+kc}{None}\PY{p}{,} \PY{n}{title}\PY{o}{=}\PY{k+kc}{None}\PY{p}{)}\PY{p}{:}
+    \PY{n}{alpha} \PY{o}{=} \PY{l+m+mf}{0.3}
+    \PY{n}{beta} \PY{o}{=} \PY{l+m+mf}{0.02}
+    \PY{n}{gamma} \PY{o}{=} \PY{l+m+mf}{0.02}
+    \PY{n}{delta} \PY{o}{=} \PY{l+m+mf}{0.8}
+    \PY{n}{T} \PY{o}{=} \PY{l+m+mi}{1000}
+    \PY{n}{n}\PY{o}{=}\PY{n+nb}{len}\PY{p}{(}\PY{n}{G}\PY{o}{.}\PY{n}{nodes}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+    \PY{n}{x}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mf}{0.6}\PY{o}{*}\PY{n}{n}\PY{p}{)}
+    \PY{n}{y}\PY{o}{=}\PY{n}{n}\PY{o}{\PYZhy{}}\PY{n}{x}
+    \PY{n}{x}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mf}{0.3}\PY{o}{*}\PY{n}{n}\PY{p}{)}
+    \PY{n}{y}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mf}{0.2}\PY{o}{*}\PY{n}{n}\PY{p}{)}
+    \PY{n}{prey\PYZus{}counts} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+    \PY{n}{pred\PYZus{}counts} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+
+    \PY{n}{all\PYZus{}states} \PY{o}{=} \PY{n}{graphLotkeVolterra}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{n}{x} \PY{p}{,} \PY{n}{y} \PY{p}{,} \PY{n}{alpha} \PY{p}{,} \PY{n}{beta} \PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta} \PY{p}{,} \PY{n}{T}\PY{p}{)}
+
+    \PY{k}{for} \PY{n}{state} \PY{o+ow}{in} \PY{n}{all\PYZus{}states}\PY{p}{:}
+        \PY{n}{states} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{get\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{state}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{o}{.}\PY{n}{values}\PY{p}{(}\PY{p}{)}
+        \PY{n}{prey\PYZus{}counts}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n+nb}{sum}\PY{p}{(}\PY{l+m+mi}{1} \PY{k}{for} \PY{n}{s} \PY{o+ow}{in} \PY{n}{states} \PY{k}{if} \PY{n}{s} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+        \PY{n}{pred\PYZus{}counts}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n+nb}{sum}\PY{p}{(}\PY{l+m+mi}{1} \PY{k}{for} \PY{n}{s} \PY{o+ow}{in} \PY{n}{states} \PY{k}{if} \PY{n}{s} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predator}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+
+    \PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{,}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{6}\PY{p}{,}\PY{l+m+mi}{4}\PY{p}{)}\PY{p}{,}\PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{150}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{prey\PYZus{}counts}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{b}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{pred\PYZus{}counts}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predators}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{r}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{xlabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Time step}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{ylabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Population}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+
+    \PY{k}{if} \PY{n}{title}\PY{p}{:}
+        \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{n}{title}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{8}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+
+
+\PY{c+c1}{\PYZsh{} G1 PLOT}
+\PY{n}{G1} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{grid\PYZus{}2d\PYZus{}graph}\PY{p}{(}\PY{l+m+mi}{100} \PY{p}{,} \PY{l+m+mi}{100}\PY{p}{)}
+\PY{n}{draw\PYZus{}plot}\PY{p}{(}\PY{n}{G1}\PY{p}{,}\PY{n}{title}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Grid 2D\PYZhy{}Graph}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} G2 PLOT}
+\PY{n}{G2} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{gnp\PYZus{}random\PYZus{}graph}\PY{p}{(}\PY{l+m+mi}{1000} \PY{p}{,} \PY{l+m+mf}{0.05}\PY{p}{)}
+\PY{n}{draw\PYZus{}plot}\PY{p}{(}\PY{n}{G2}\PY{p}{,}\PY{n}{title}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{GNP Graph}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} G3 PLOT}
+\PY{n}{G3} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{barabasi\PYZus{}albert\PYZus{}graph}\PY{p}{(}\PY{l+m+mi}{1000} \PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}
+\PY{n}{draw\PYZus{}plot}\PY{p}{(}\PY{n}{G3}\PY{p}{,}\PY{n}{title}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Barabasi\PYZhy{}Albert Graph}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} G4 PLOT}
+\PY{n}{G4} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{watts\PYZus{}strogatz\PYZus{}graph}\PY{p}{(}\PY{l+m+mi}{1000} \PY{p}{,} \PY{l+m+mi}{2} \PY{p}{,} \PY{l+m+mf}{0.05}\PY{p}{)}
+\PY{n}{draw\PYZus{}plot}\PY{p}{(}\PY{n}{G4}\PY{p}{,}\PY{n}{title}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Watts Strogatz Graph}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_8_0.png}
+    \caption{Populations over Time of a Grid-2D Graph Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}  
+    
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_8_1.png}
+    \caption{Populations over Time of a GNP Graph Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}  
+    
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_8_2.png}
+    \caption{Populations over Time of a Barabasi-Albert Graph Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}      
+    
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_8_3.png}
+    \caption{Populations over Time of a Watts-Strogatz Graph Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+    
+\end{figure}      
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{37}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{make\PYZus{}single\PYZus{}hist}\PY{p}{(}\PY{n}{ax}\PY{p}{,} \PY{n}{n}\PY{p}{,} \PY{n}{outcome\PYZus{}1}\PY{p}{,}\PY{n}{outcome\PYZus{}2}\PY{p}{,} \PY{n}{label\PYZus{}1}\PY{p}{,}\PY{n}{label\PYZus{}2}\PY{p}{,}\PY{n}{hist\PYZus{}title}\PY{p}{)}\PY{p}{:}
+    \PY{c+c1}{\PYZsh{} Sensitivity Analysis to Assess Network Topology}
+    \PY{n}{num}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mi}{2}\PY{o}{*}\PY{n+nb}{len}\PY{p}{(}\PY{n}{outcome\PYZus{}1}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{l+m+mi}{3}\PY{p}{)}\PY{p}{)}\PY{c+c1}{\PYZsh{}Rubia, José Moral De La. “Rice University Rule to Determine the Number of Bins.” Open Journal of Statistics 14, no. 01 (2024): 119–49. https://doi.org/10.4236/ojs.2024.141006.}
+    \PY{n}{outcome\PYZus{}1\PYZus{}shares} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{asarray}\PY{p}{(}\PY{n}{outcome\PYZus{}1}\PY{p}{)}\PY{o}{/}\PY{n}{n}
+    \PY{n}{bins} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{min}\PY{p}{(}\PY{n}{outcome\PYZus{}1\PYZus{}shares}\PY{p}{)}\PY{p}{,}\PY{n}{np}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{n}{outcome\PYZus{}1\PYZus{}shares}\PY{p}{)}\PY{p}{,}\PY{n}{num}\PY{o}{=}\PY{n}{num}\PY{p}{)}\PY{c+c1}{\PYZsh{}Creating bins based off the population share}
+    \PY{n}{counts}\PY{p}{,} \PY{n}{bin\PYZus{}edges} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{histogram}\PY{p}{(}\PY{n}{outcome\PYZus{}1\PYZus{}shares}\PY{p}{,} \PY{n}{bins}\PY{o}{=}\PY{n}{bins}\PY{p}{,} \PY{n}{density}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    \PY{n}{bin\PYZus{}centers} \PY{o}{=} \PY{l+m+mf}{0.5}\PY{o}{*}\PY{p}{(}\PY{n}{bin\PYZus{}edges}\PY{p}{[}\PY{p}{:}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{*} \PY{n}{bin\PYZus{}edges}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{)}\PY{c+c1}{\PYZsh{}NOTE: *0.5 required for linear scale bins, sqrt for log scale}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{bin\PYZus{}centers}\PY{p}{,} \PY{n}{counts}\PY{o}{/}\PY{n}{np}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{n}{counts}\PY{p}{)}\PY{p}{,} \PY{n}{marker}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{o}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{4}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{n}{label\PYZus{}1}\PY{p}{)}
+
+    \PY{n}{num\PYZus{}n}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mi}{2}\PY{o}{*}\PY{n+nb}{len}\PY{p}{(}\PY{n}{outcome\PYZus{}2}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{l+m+mi}{3}\PY{p}{)}\PY{p}{)}\PY{c+c1}{\PYZsh{}Rubia, José Moral De La. “Rice University Rule to Determine the Number of Bins.” Open Journal of Statistics 14, no. 01 (2024): 119–49. https://doi.org/10.4236/ojs.2024.141006.}
+    \PY{n}{outcome\PYZus{}2\PYZus{}shares} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{asarray}\PY{p}{(}\PY{n}{outcome\PYZus{}2}\PY{p}{)}\PY{o}{/}\PY{n}{n}
+    \PY{n}{bins\PYZus{}null} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{min}\PY{p}{(}\PY{n}{outcome\PYZus{}2\PYZus{}shares}\PY{p}{)}\PY{p}{,}\PY{n}{np}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{n}{outcome\PYZus{}2\PYZus{}shares}\PY{p}{)}\PY{p}{,}\PY{n}{num}\PY{o}{=}\PY{n}{num\PYZus{}n}\PY{p}{)}\PY{c+c1}{\PYZsh{}Creating bins based off the population share}
+    \PY{n}{counts\PYZus{}null}\PY{p}{,} \PY{n}{bin\PYZus{}edges\PYZus{}null} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{histogram}\PY{p}{(}\PY{n}{outcome\PYZus{}2\PYZus{}shares}\PY{p}{,} \PY{n}{bins}\PY{o}{=}\PY{n}{bins\PYZus{}null}\PY{p}{,} \PY{n}{density}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    \PY{n}{bin\PYZus{}centers\PYZus{}null} \PY{o}{=} \PY{l+m+mf}{0.5}\PY{o}{*}\PY{p}{(}\PY{n}{bin\PYZus{}edges\PYZus{}null}\PY{p}{[}\PY{p}{:}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{*} \PY{n}{bin\PYZus{}edges\PYZus{}null}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{)}\PY{c+c1}{\PYZsh{}NOTE: *0.5 required for linear scale bins, sqrt for log scale}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{bin\PYZus{}centers\PYZus{}null}\PY{p}{,} \PY{n}{counts\PYZus{}null}\PY{o}{/}\PY{n}{np}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{n}{counts\PYZus{}null}\PY{p}{)}\PY{p}{,} \PY{n}{marker}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{o}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{4}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{n}{label\PYZus{}2}\PY{p}{)}
+    \PY{c+c1}{\PYZsh{}Specifying figure details below:}
+    \PY{c+c1}{\PYZsh{}ax[1].loglog()}
+
+    \PY{c+c1}{\PYZsh{}Specifying figure details below:}
+    \PY{n}{handles}\PY{p}{,} \PY{n}{labels} \PY{o}{=} \PY{n}{ax}\PY{o}{.}\PY{n}{get\PYZus{}legend\PYZus{}handles\PYZus{}labels}\PY{p}{(}\PY{p}{)}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{n}{handles}\PY{o}{=}\PY{n}{handles}\PY{p}{,} \PY{n}{labels}\PY{o}{=}\PY{n}{labels}\PY{p}{,}\PY{n}{loc}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{best}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{n}{fontsize}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{small}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{n}{hist\PYZus{}title}\PY{p}{)}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Population Share}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Probability \PYZdl{}P\PYZus{}}\PY{l+s+si}{\PYZob{}share\PYZcb{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{true\PYZus{}min}\PY{o}{=}\PY{n+nb}{min}\PY{p}{(}\PY{n+nb}{min}\PY{p}{(}\PY{n}{bin\PYZus{}centers}\PY{p}{)}\PY{p}{,} \PY{n+nb}{min}\PY{p}{(}\PY{n}{bin\PYZus{}centers\PYZus{}null}\PY{p}{)}\PY{p}{)}
+    \PY{n}{true\PYZus{}max}\PY{o}{=}\PY{n+nb}{max}\PY{p}{(}\PY{n+nb}{max}\PY{p}{(}\PY{n}{bin\PYZus{}centers}\PY{p}{)}\PY{p}{,} \PY{n+nb}{max}\PY{p}{(}\PY{n}{bin\PYZus{}centers\PYZus{}null}\PY{p}{)}\PY{p}{)}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlim}\PY{p}{(}\PY{n}{true\PYZus{}min}\PY{p}{,}\PY{n}{true\PYZus{}max}\PY{p}{)}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{grid}\PY{p}{(}\PY{k+kc}{True}\PY{p}{)}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{vary\PYZus{}parameter}\PY{p}{(}\PY{n}{vary\PYZus{}alpha}\PY{o}{=}\PY{k+kc}{False}\PY{p}{,}\PY{n}{vary\PYZus{}beta}\PY{o}{=}\PY{k+kc}{False}\PY{p}{,}\PY{n}{vary\PYZus{}gamma}\PY{o}{=}\PY{k+kc}{False}\PY{p}{,}\PY{n}{vary\PYZus{}delta}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}\PY{p}{:}
+    \PY{n}{alpha} \PY{o}{=} \PY{l+m+mf}{0.3}
+    \PY{n}{beta} \PY{o}{=} \PY{l+m+mf}{0.02}
+    \PY{n}{gamma} \PY{o}{=} \PY{l+m+mf}{0.02}
+    \PY{n}{delta} \PY{o}{=} \PY{l+m+mf}{0.8}
+    \PY{n}{T} \PY{o}{=} \PY{l+m+mi}{100}
+    \PY{n}{n}\PY{o}{=}\PY{n+nb}{len}\PY{p}{(}\PY{n}{G}\PY{o}{.}\PY{n}{nodes}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+    \PY{n}{x}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mf}{0.6}\PY{o}{*}\PY{n}{n}\PY{p}{)}
+    \PY{n}{y}\PY{o}{=}\PY{n}{n}\PY{o}{\PYZhy{}}\PY{n}{x}
+    \PY{n}{x}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mf}{0.3}\PY{o}{*}\PY{n}{n}\PY{p}{)}
+    \PY{n}{y}\PY{o}{=}\PY{n+nb}{int}\PY{p}{(}\PY{l+m+mf}{0.2}\PY{o}{*}\PY{n}{n}\PY{p}{)}
+
+    \PY{n}{prey\PYZus{}counts\PYZus{}a} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+    \PY{n}{pred\PYZus{}counts\PYZus{}a} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+    \PY{c+c1}{\PYZsh{}Evaluating outcomes at T=end of sim, varying alpha}
+    \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,}\PY{l+m+mi}{1001}\PY{p}{)}\PY{p}{:}
+        \PY{k}{if} \PY{n}{vary\PYZus{}alpha}\PY{p}{:}
+            \PY{n}{alpha} \PY{o}{=} \PY{n}{random}\PY{o}{.}\PY{n}{uniform}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{)}
+        \PY{k}{if} \PY{n}{vary\PYZus{}beta}\PY{p}{:}
+            \PY{n}{beta} \PY{o}{=} \PY{n}{random}\PY{o}{.}\PY{n}{uniform}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{)}
+        \PY{k}{if} \PY{n}{vary\PYZus{}gamma}\PY{p}{:}
+            \PY{n}{gamma} \PY{o}{=} \PY{n}{random}\PY{o}{.}\PY{n}{uniform}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{)}
+        \PY{k}{if} \PY{n}{vary\PYZus{}delta}\PY{p}{:}
+            \PY{n}{delta} \PY{o}{=} \PY{n}{random}\PY{o}{.}\PY{n}{uniform}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{)}
+
+        \PY{n}{all\PYZus{}states} \PY{o}{=} \PY{n}{graphLotkeVolterra}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{n}{x} \PY{p}{,} \PY{n}{y} \PY{p}{,} \PY{n}{alpha} \PY{p}{,} \PY{n}{beta} \PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta} \PY{p}{,} \PY{n}{T}\PY{p}{)}
+        \PY{c+c1}{\PYZsh{}Gathering a list of all final pred and prey counts:}
+        \PY{n}{states} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{get\PYZus{}node\PYZus{}attributes}\PY{p}{(}\PY{n}{all\PYZus{}states}\PY{p}{[}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{state}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{o}{.}\PY{n}{values}\PY{p}{(}\PY{p}{)}
+        \PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n+nb}{sum}\PY{p}{(}\PY{l+m+mi}{1} \PY{k}{for} \PY{n}{s} \PY{o+ow}{in} \PY{n}{states} \PY{k}{if} \PY{n}{s} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+        \PY{n}{pred\PYZus{}counts\PYZus{}a}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{n+nb}{sum}\PY{p}{(}\PY{l+m+mi}{1} \PY{k}{for} \PY{n}{s} \PY{o+ow}{in} \PY{n}{states} \PY{k}{if} \PY{n}{s} \PY{o}{==} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Predator}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+    \PY{k}{return} \PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,} \PY{n}{pred\PYZus{}counts\PYZus{}a}
+    \PY{c+c1}{\PYZsh{}make\PYZus{}single\PYZus{}hist(ax[1,1],n,prey\PYZus{}counts\PYZus{}a,pred\PYZus{}counts\PYZus{}a,\PYZdq{}Prey\PYZdq{},\PYZdq{}Pred\PYZdq{},title + \PYZdq{} Delta Varied\PYZdq{})}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{draw\PYZus{}sensitivity\PYZus{}analysis}\PY{p}{(}\PY{n}{G}\PY{p}{,} \PY{n}{ax}\PY{o}{=}\PY{k+kc}{None}\PY{p}{,} \PY{n}{title}\PY{o}{=}\PY{k+kc}{None}\PY{p}{)}\PY{p}{:}
+    
+    \PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{2}\PY{p}{,}\PY{l+m+mi}{2}\PY{p}{,}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{6}\PY{p}{,}\PY{l+m+mi}{4}\PY{p}{)}\PY{p}{,}\PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{150}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}Alpha Section\PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,} \PY{n}{pred\PYZus{}counts\PYZus{}a} \PY{o}{=} \PY{n}{vary\PYZus{}parameter}\PY{p}{(}\PY{n}{vary\PYZus{}alpha}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    \PY{n}{make\PYZus{}single\PYZus{}hist}\PY{p}{(}\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{,}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,}\PY{n}{n}\PY{p}{,}\PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,}\PY{n}{pred\PYZus{}counts\PYZus{}a}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{n}{title} \PY{o}{+} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ Alpha Varied}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}Beta Section\PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,} \PY{n}{pred\PYZus{}counts\PYZus{}a} \PY{o}{=} \PY{n}{vary\PYZus{}parameter}\PY{p}{(}\PY{n}{vary\PYZus{}beta}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    \PY{n}{make\PYZus{}single\PYZus{}hist}\PY{p}{(}\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{,}\PY{n}{n}\PY{p}{,}\PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,}\PY{n}{pred\PYZus{}counts\PYZus{}a}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{n}{title} \PY{o}{+} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ Beta Varied}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}Gamma Section\PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,} \PY{n}{pred\PYZus{}counts\PYZus{}a} \PY{o}{=} \PY{n}{vary\PYZus{}parameter}\PY{p}{(}\PY{n}{vary\PYZus{}gamma}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    \PY{n}{make\PYZus{}single\PYZus{}hist}\PY{p}{(}\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{,}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,}\PY{n}{n}\PY{p}{,}\PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,}\PY{n}{pred\PYZus{}counts\PYZus{}a}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{n}{title} \PY{o}{+} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ Gamma Varied}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}Delta Section\PYZhy{}\PYZhy{}\PYZhy{}}
+    \PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,} \PY{n}{pred\PYZus{}counts\PYZus{}a} \PY{o}{=} \PY{n}{vary\PYZus{}parameter}\PY{p}{(}\PY{n}{vary\PYZus{}delta}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+    \PY{n}{make\PYZus{}single\PYZus{}hist}\PY{p}{(}\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{,}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{,}\PY{n}{n}\PY{p}{,}\PY{n}{prey\PYZus{}counts\PYZus{}a}\PY{p}{,}\PY{n}{pred\PYZus{}counts\PYZus{}a}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Prey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pred}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}\PY{n}{title} \PY{o}{+} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ Delta Varied}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+    \PY{n}{plt}\PY{o}{.}\PY{n}{suptitle}\PY{p}{(}\PY{n}{title}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{tight\PYZus{}layout}\PY{p}{(}\PY{p}{)}
+    \PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{plt}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{random}
+
+\PY{c+c1}{\PYZsh{} G1 PLOT}
+\PY{n}{G1} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{grid\PYZus{}2d\PYZus{}graph}\PY{p}{(}\PY{l+m+mi}{100} \PY{p}{,} \PY{l+m+mi}{100}\PY{p}{)}
+\PY{n}{draw\PYZus{}sensitivity\PYZus{}analysis}\PY{p}{(}\PY{n}{G1}\PY{p}{,}\PY{n}{title}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Grid 2D\PYZhy{}Graph}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} G2 PLOT}
+\PY{n}{G2} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{gnp\PYZus{}random\PYZus{}graph}\PY{p}{(}\PY{l+m+mi}{1000} \PY{p}{,} \PY{l+m+mf}{0.05}\PY{p}{)}
+\PY{n}{draw\PYZus{}sensitivity\PYZus{}analysis}\PY{p}{(}\PY{n}{G2}\PY{p}{,}\PY{n}{title}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{GNP Graph}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} G3 PLOT}
+\PY{n}{G3} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{barabasi\PYZus{}albert\PYZus{}graph}\PY{p}{(}\PY{l+m+mi}{1000} \PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}
+\PY{n}{draw\PYZus{}sensitivity\PYZus{}analysis}\PY{p}{(}\PY{n}{G3}\PY{p}{,}\PY{n}{title}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{B.A. Graph}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} G4 PLOT}
+\PY{n}{G4} \PY{o}{=} \PY{n}{nx}\PY{o}{.}\PY{n}{watts\PYZus{}strogatz\PYZus{}graph}\PY{p}{(}\PY{l+m+mi}{1000} \PY{p}{,} \PY{l+m+mi}{2} \PY{p}{,} \PY{l+m+mf}{0.05}\PY{p}{)}
+\PY{n}{draw\PYZus{}sensitivity\PYZus{}analysis}\PY{p}{(}\PY{n}{G4}\PY{p}{,}\PY{n}{title}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{W.S. Graph}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_9_0.png}
+    \caption{Sensitivity Analysis of a Grid-2D Graph Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+
+\end{figure}      
+
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_9_1.png}
+    \caption{Sensitivity Analysis of a GNP Graph Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+
+\end{figure}      
+
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_9_2.png}
+    \caption{Sensitivity Analysis of a Barabasi-Albert Graph Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+
+\end{figure}      
+
+\begin{figure}
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{assignment03_files/assignment03_9_3.png}
+    \caption{Populations over Time of a Watts-Strogatz Graph Lotke-Volterra Simulation}
+    \label{fig:time0}
+    \end{center}
+\end{figure}     
+
+    
+
+
+
+
+
+\begin{center}
+\paragraph{Part C}\label{part-c}
+\end{center}
+    Network Topology has a significant effect on predator-prey dynamics! I
+did two separate analyses per network topology to investigate this: 
+
+And,
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{0}
+\tightlist
+\item 
+  Where I kept my original parameters from my karate club graph that
+  produced a kind of cyclic behavior but up to T = 1000
+\item
+  Where I did a sensitivity analysis on each of the input parameters:
+  (alpha,beta,gamma,delta), to understand the robustness of my
+  interpretation given different inputs.
+\end{enumerate}
+
+In 1. where I attempted to re-produce a kind of cyclic behavior I was
+seeing from the graph agnostic version of my Lotke-Volterra model, we
+can see noticeably none of these network topologies quite re-produced
+that same result! In the case of the GNP the difference was stark, with
+the the prey quickly dying out to the predators, resulting in both
+quickly dying out ultimately. Conversely in the Watts-Strogatz (WS)
+model, the prey rather quickly became more advantaged relative to
+predators, leading to said predators dying out!
+
+In the Grid 2D Graph, we can see generally stability was reached over
+time, with the predators taking up the majority of the population share.
+And, in the Barabasi-Albert (BA) model, we see a very similar trend-line
+to the 2D-Graph but with far more cyclic behavior relative to the 2D
+Graph (a result that appeared to be closest amongst these topologies to
+my graph agnostic model!) Overall, the 2D graph, and BA both ended with
+predators taking up a majority population share at T=1000, while in
+Watts-Strogatz the opposite occurred with predators actually dying out,
+and in GNP both unfortunately died out.
+
+The Watts-Strogatz model being the sole exception where my prey made up
+the majority population share in the end, may be due to, presumably, a
+higher likelihood for in the Watts-Strogatz model, of prey and predators
+getting assigned to non-hub nodes that are therefore unlikely to be in
+contact with one another.
+
+Since prey and predators were assigned randomly to nodes in my model, I
+think I am effectively simulating for the kind of ``average access to
+the rest of the graph'' a given node has. For instance, in a GNP graph
+at p = 0.05 the giant connected component forms meaning most nodes have
+good connectivity to the rest of the graph. Conversely, in
+Watts-Strogatz your given node only really has access to a set, select
+few neighbors (\emph{relative to GNP}) unless you are at one of the
+randomly re-wired nodes. Since, predators aren't really modeled with
+knowledge of my graph here, (i.e., of what node can they grow towards to
+give them better access to more prey), odds are they are placed on a
+node that might not have as much connectivity as they would when
+randomly placed on GNP. As such, they tend to lose out on
+Watts-Strogatz. Should my predators be able to consistently access more
+hubs or otherwise central nodes however, I think they likely would've
+faired better, even on Watts-Strogatz.
+
+In 2. I attempted to try and understand the robustness of my
+interpretations by doing a sensitivity analysis on each of the input
+parameters to the Lotke-Volterra model. This was executed by isolating
+an individual parameter and then for 1000 iterations, sampling its value
+from a uniform distribution of 0 to 1, and examining the resultant
+population share at the final time-step of the model at T=100
+(\emph{with all non-varied parameters otherwise kept to: alpha = 0.3,
+beta = 0.02, gamma = 0.02, delta = 0.8, n=len(G.nodes()),Prey=0.3(n),
+and Predators=0.2(n) )} I then binned the results to see if some network
+topologies maintained the same trends I saw in 1. even if I varied the
+inputs. Unfortunately, it appeared here that the input parameters
+dominated the results! Thinking about this, and the results are perhaps
+obvious, and simultaneoulsy interesting. On one hand, it makes sense, of
+course if gamma is too high Predators are not going to make it,
+regardless of graph, because they will simply die out too quickly.
+Similarly, if beta is too high, the Prey will be eaten up very quickly.
+I think this is simultaneously interesting however, as it tells us
+ultimately the results of the model are really the confluence of both
+topology and the precise dynamic parameters at play. That is, a Predator
+with especially good hunting skills may win out regardless of
+environment you drop them in, but conversely if they starve too quickly
+they could just as well die out regardless of environment you drop them
+in; where the topology matters most is within the precise regime where
+Predators and Prey might ordinarily be in-balance in a topology agnostic
+scenario.
+
+\end{solution}
+
+\begin{problem}{5 \textbf{OPTIONAL} (5 bonus points)}
+    We are nearing the end of the course. What topics do you wish we had covered, what topics do you wish we had gone into more detail on, and would you have preferred we spent less time on any topic? This will help calibrate future versions of this course, but may also influence what we cover in CNET~5052.
+\end{problem}
+
+\begin{solution}
+    I am very interested in the data-mining and NLP topics, we went over primarily as I think those topics are of particular relevance to my project! To that end, I think I wish we spent just a bit more time on the scraping notebooks. I am also looking forward to the visualization notebook too, as I think that one will be quite handy. That all being said, I'm quite happy with the content we have covered so far, and I think the lectures we've been doing at the end of the semester have been especially interesting! As a final thought, and this is may be less so a topic to cover as a full class, but I was wondering if we could have a brief discussion about LaTeX workflows, as while I think I understand LaTeX decently enough, admittedly sometimes I find myself wondering if there's a better or faster way of getting my code into it haha
+\end{solution}
+
+\end{document}

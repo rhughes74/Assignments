@@ -16,10 +16,10 @@ author_subreddits = pickle.load(open(OUT_DIR + 'author_subreddits.pkl', 'rb'))  
 random.seed(123)
 N_SEEDS = 400  # random authors to start the snowball from (~7,000 authors total with 1 wave)
 N_WAVES = 1    # how many hops out from the seeds. Everyone found is kept (no cap per person).
-               # 2 waves explodes: a seed's neighbours include popular users with 1,000s of partners
+               
 
 # Accounts that aren't real people. '[deleted]' is many different users merged into one name,
-# so it would be a fake hub. Add names here when you spot bots in the "most active" printout.
+# so it would be a fake hub. 
 NOT_PEOPLE = {'[deleted]', 'AutoModerator', 'original-finder'}
 
 
