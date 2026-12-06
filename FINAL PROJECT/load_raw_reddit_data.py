@@ -27,6 +27,21 @@ COMMENT_FILE = 'FINAL PROJECT/Reddit/reddit/comments/RC_2011-08.zst'
 SUBMISSION_FILE = 'FINAL PROJECT/Reddit/reddit/submissions/RS_2011-08.zst' 
 OUT_DIR = 'FINAL PROJECT/processed'
 
+# Anonymizing authors:
+# Every real username is replaced by an ID like 'user_000042'. The same username always gets the same ID
+# (across comments AND posts), so the reply network is unchanged. The username -> ID table is never saved,
+# so the IDs can't be traced back to Reddit accounts.
+# Deleted accounts and bots are not people, so they keep their names (later scripts filter on these names).
+NOT_PEOPLE = {'[deleted]', 'AutoModerator', 'original-finder'}
+anon_ids = {}  # dict{username : anonymous ID}
+
+def anonymize(username):
+	if username in NOT_PEOPLE or username.lower().endswith('bot'):
+		return username
+	if username not in anon_ids:
+		anon_ids[username] = f"user_{len(anon_ids):06d}"
+	return anon_ids[username]
+
 # Read Data:
 def read_and_decode(reader, chunk_size, max_window_size, previous_chunk=None, bytes_read=0):
 	chunk = reader.read(chunk_size)
@@ -81,7 +96,7 @@ if __name__ == "__main__":
 			obj = json.loads(line)
 			created = datetime.fromtimestamp(int(obj['created_utc']), timezone.utc)
 			# sys.intern() makes repeated strings (same author/subreddit) share one copy in memory
-			author = sys.intern(obj['author'])
+			author = sys.intern(anonymize(obj['author']))
 			subreddit = sys.intern(obj['subreddit'])
 			#NOTE name is the comment's id, starts with t1_
 			#NOTE parent_id starts with t1_ if replying to a comment, or t3_ if replying to the post itself
@@ -107,7 +122,7 @@ if __name__ == "__main__":
 		try:
 			obj = json.loads(line)
 			created = datetime.fromtimestamp(int(obj['created_utc']), timezone.utc)
-			author = sys.intern(obj['author'])
+			author = sys.intern(anonymize(obj['author']))
 			submission_author[obj['name']] = author
 			subreddit = sys.intern(obj['subreddit'])
 			author_subreddits[author].append(subreddit)

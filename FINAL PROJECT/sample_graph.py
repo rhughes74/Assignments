@@ -1,7 +1,7 @@
 import networkx as nx
 import pickle
 import random
-from collections import defaultdictS
+from collections import defaultdict
 from tqdm import tqdm
 import numpy as np
 import pandas as pd
@@ -55,8 +55,13 @@ def snowball_sample(reply_edges, seeds, n_waves):
 
 #--- Pick random seed authors (anyone who commented or posted this month) and snowball out
 people = sorted(a for a in author_subreddits if not is_bot_or_deleted(a))  # sorted() so random.seed works
+#first_seeds = random.sample(people, N_SEEDS)
 seeds = random.sample(people, N_SEEDS)
-wave_of = snowball_sample(reply_edges, seeds, N_WAVES)
+#first_sample = snowball_sample(reply_edges, first_seeds, N_WAVES)  # first snowball (~7,000 authors)
+wave_of = snowball_sample(reply_edges, seeds, N_WAVES)  # first snowball (~7,000 authors)
+# Re-seed: pick N_SEEDS random authors from the first snowball and snowball from those only
+#seeds = random.sample(sorted(first_sample), N_SEEDS)
+#wave_of = snowball_sample(reply_edges, seeds, N_WAVES)
 sampled_authors = set(wave_of)
 
 
